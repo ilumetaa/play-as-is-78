@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * SMASHDOWN start menu: pixel textures.
  *

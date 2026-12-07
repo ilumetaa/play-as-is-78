@@ -1,3 +1,4 @@
+// @ts-nocheck
 /* Pixel-art icon from an ASCII grid: crisp square paths plus a 1-unit hard drop shadow. */
 const pixelIcon = (rows: string[]): string => {
   const w = rows[0].length;

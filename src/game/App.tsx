@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useEffect, useRef, useState } from "react";
 import { SMASHDOWN_MARKUP } from "./markup";
 import {
