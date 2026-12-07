@@ -1,23 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useState } from "react";
+import "../game/smashdown.css";
+import "../game/pixel-menu.css";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const App = lazy(() => import("../game/App"));
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "SMASHDOWN - Voxel Demolition" },
+      { name: "description", content: "Voxel demolition game." },
+      { name: "theme-color", content: "#0b0c11" },
+    ],
+    links: [
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [client, setClient] = useState(false);
+  useEffect(() => setClient(true), []);
+  if (!client) return null;
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Suspense fallback={null}>
+      <App />
+    </Suspense>
   );
 }
